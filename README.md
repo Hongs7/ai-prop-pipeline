@@ -4,6 +4,18 @@
 
 A Markdown skill for turning reference art or high-poly meshes into optimized game props and reviewing them in-engine. Local tools first. Cloud generation is optional.
 
+[![Cove 阅读角，三件原创低模家具的室内效果图](examples/cove/interior.jpg)](examples/cove/README.md)
+
+**[Cove 家具案例](examples/cove/README.md)**　用一张设计稿制作三件低模，共 9,128 个三角面。上图为 Blender / Cycles 室内展示，下面可直接核对引擎效果。
+
+| 原画 · 文字生成 | Unreal Engine 5.5.4 · 实拍 |
+| :---: | :---: |
+| [<img alt="三件家具设计稿" src="examples/cove/concept.png" width="420">](examples/cove/concept.png) | [<img alt="三件家具在独立 UE 场景中的实拍" src="examples/cove/ue-cove.png" width="420">](examples/cove/ue-cove.png) |
+
+[![在同一组家具上斜切展示基础色、粗糙度、环境遮蔽与法线](examples/cove/material-split.jpg)](examples/cove/material-channels.jpg)
+
+[四通道全图](examples/cove/material-channels.jpg) · [三角网格](examples/cove/wireframe.jpg) · [拉手布线与法线对照](examples/cove/README.md) · [下载纯文档 Skill](https://github.com/Hongs7/ai-prop-pipeline/releases/download/v1.0.0/ai-prop-pipeline-v1.0.0.zip)
+
 ## 先看使用条件
 
 | 你想完成的工作 | 推荐环境 | 是否需要生成服务 |
@@ -16,13 +28,13 @@ A Markdown skill for turning reference art or high-poly meshes into optimized ga
 
 **技能本身不请求网络，也不要求填写 API 密钥。** AI 客户端自己的联网方式与费用由客户端决定。只有本地工具链和 AI 都能离线运行时，整个流程才能离线完成。
 
-公开版是给 AI 阅读和执行的工作说明。仓库只含 Markdown，不附带可执行脚本、模型、贴图、引擎工程、账号或预设。批处理由 AI 结合本机授权工具实现。没有工具权限时，AI 应提供可操作的步骤，并列出尚未执行的检查。
+公开版是给 AI 阅读和执行的工作说明。技能包只含 Markdown，仓库另附原创示例图片。两者均不附带可执行脚本、模型、源贴图、引擎工程、账号或预设。批处理由 AI 结合本机授权工具实现。没有工具权限时，AI 应提供可操作的步骤，并列出尚未执行的检查。
 
 **提供素材前先核对数据边界。** 把图片附到云端 AI 对话时，文件可能就已离开本机。如果素材不能外传，请在经批准的离线环境中使用，或只提供抽象尺寸和文字描述。
 
 ## 快速开始
 
-1. 下载本仓库的 ZIP 并解压，将包含 [SKILL.md](SKILL.md) 的文件夹命名为 `ai-prop-pipeline`。
+1. 下载 [v1.0.0 纯文档包](https://github.com/Hongs7/ai-prop-pipeline/releases/tag/v1.0.0)，解压并保留 `ai-prop-pipeline` 文件夹。也可从仓库根目录取四份 Markdown 文件，示例图片无需安装。
 2. 支持本地 Skill 的客户端可将该文件夹放入自己的技能目录。其他 AI 可直接读取 [SKILL.md](SKILL.md)、[制作指南](PRODUCTION.md) 和 [验收指南](REVIEW.md)。
 3. 提供你有权使用的参考图或模型，说明用途、目标平台、尺寸和输出要求。先让 AI 检查环境，试做一件，再决定是否批量处理。
 
