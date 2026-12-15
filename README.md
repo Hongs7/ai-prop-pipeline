@@ -1,45 +1,40 @@
-# AI Prop Pipeline · 游戏道具制作与验收
+# AI Prop Pipeline
 
-用原画或高模制作低面数游戏道具。先让 AI 识别本机工具，再量测、建模、制作材质，最后用**左侧原画、右侧引擎实拍**检查结果。
+从原画或高模制作游戏道具，在引擎里验收轮廓、材质和实际开销。
 
-A Markdown skill for building and reviewing game props from artwork or high-poly meshes. Choose reference matching or realistic close-ups. Local tools first, cloud generation optional.
+**[下载 v1.2.0 技能包](https://github.com/Hongs7/ai-prop-pipeline/releases/download/v1.2.0/ai-prop-pipeline-v1.2.0.zip)**　·　[使用入口](SKILL.md)　·　[写实近景](presets/realistic-closeup.md)　·　[近景实操单](presets/closeup-tests.md)　·　[更新说明](https://github.com/Hongs7/ai-prop-pipeline/releases/tag/v1.2.0)
 
-**[下载 v1.1.0 纯文档 ZIP](https://github.com/Hongs7/ai-prop-pipeline/releases/download/v1.1.0/ai-prop-pipeline-v1.1.0.zip)**　·　[使用入口](SKILL.md)　·　[写实近景预设](presets/realistic-closeup.md)　·　[版本说明](https://github.com/Hongs7/ai-prop-pipeline/releases/tag/v1.1.0)
+[![地下储物间的黄昏，低角度的暖光照亮旧漆罐与蕨叶](examples/storeroom/dusk.jpg)](examples/storeroom/dusk.jpg)
 
-[![地下储物间，独立制作的货架、漆罐、纸箱与蕨叶，Blender Cycles](examples/storeroom/beauty.jpg)](examples/storeroom/README.md)
+**地下储物间 · 黄昏**　Blender Cycles　/　[查看案例与 UE 实拍](examples/storeroom/README.md)
 
-**[地下储物间 · 写实近景](examples/storeroom/README.md)**　上图为 Blender Cycles 渲染。场景有 69 个摆放实例，共 109,130 个三角面。点开下图查看 UE 实拍和四通道分解。
+这是一套可移植的 Markdown Skill。安装包包含六份文档，不附带工程、素材或运行脚本。技能本身无需 API 密钥。AI 根据本机可用的软件和权限执行各阶段，也可以只用它规划流程与检查结果。
 
-| Unreal Engine 5.5 · 场景实拍 | Unreal Engine 5.5 · 漆罐侧光 |
-| :---: | :---: |
-| [<img alt="双面货架和角落道具的引擎实拍" src="examples/storeroom/ue-scene.png" width="438">](examples/storeroom/ue-scene.png) | [<img alt="漆罐边缘、干漆和标签起伏" src="examples/storeroom/ue-tin-on.png" width="438">](examples/storeroom/ue-tin-on.png) |
+*A portable workflow for building game props from reference art or high-poly meshes. Includes reference matching, realistic close-ups and in-engine material checks. Cloud generation is optional.*
 
-[![从左到右为基础色、粗糙度、材质与接触遮蔽、切线法线](examples/storeroom/split.jpg)](examples/storeroom/channels.jpg)
+## 新版流程
 
-[四通道大图](examples/storeroom/channels.jpg)　·　[法线开关、蕨叶与面数复核](examples/storeroom/README.md)　·　[原画还原家具案例](examples/cove/README.md)
-
-## 按目标选择预设
-
-| 预设 | 什么时候选 | 主要交付 |
+| 阶段 | 先做什么 | 怎样检查 |
 | --- | --- | --- |
-| [原画还原](SKILL.md) · 默认 | 想保留原设计的轮廓、比例、色块和材质风格 | 结构检查、低模方案、导出回读、原画与引擎实拍对照 |
-| [写实近景](presets/realistic-closeup.md) · 新增 | 道具需要经得起近看，或要根据实物复刻整组陈列 | 增加相机匹配、真实支撑、材质分层、双面植被遮罩、常规光和侧光法线复验 |
+| 01　设定视距 | 确定机位、标尺、预算及最近观看距离 | 先用一个物件打通导出、导入和回读 |
+| 02　拆解结构 | 按制造方式处理截面、孔洞、连接处和承重面 | 同机位看灰模、背面和剪影，确认移除纹理后轮廓仍然成立 |
+| 03　分配细节 | 轮廓与负空间交给几何，细纹和浅凹凸交给切线法线 | 用逆光和侧光检查厚度、接缝及双面遮罩 |
+| 04　核对五层 | 区分裸金属、油漆和锈皮，按接触位置组织磨损 | 逐层查看基础色、粗糙度、AO、金属度和法线，再做单参数开关对照 |
+| 05　确定明暗 | 中性光查重复木结、锈斑与色带，再试主光方向 | 缩小构图检查视觉中心、次要亮物与暗部落点，锁定选中的原图 |
+| 06　引擎复验 | 用副本导入，校验正面、尺寸、摆位及依赖 | 重开后并排看原画和实拍，记录面数、材质、贴图与未测项 |
 
-只要求“更还原”或放大查看细节时沿用原画风格。写实近景可按单件启用，干净物件保留原有状态。
+[![基础色、粗糙度、AO 和接触遮蔽、金属度、DirectX 切线法线](examples/storeroom/split.png)](examples/storeroom/channels.png)
 
-## 原画还原案例
+[五层并排](examples/storeroom/channels.png)　·　[独立金属度](examples/storeroom/metallic.png)　·　[灰模结构前后对比](examples/storeroom/clay.png)　·　[实拍开关与三角面记录](examples/storeroom/README.md)
 
-[![Cove 阅读角，三件原创低模家具的室内效果图](examples/cove/interior.jpg)](examples/cove/README.md)
+## 两种预设
 
-**[Cove 家具案例](examples/cove/README.md)**　用一张设计稿制作三件低模，共 9,128 个三角面。上图为 Blender / Cycles 室内展示，下面可直接核对引擎效果。
+| 预设 | 适用情况 | 验收重点 |
+| --- | --- | --- |
+| **[原画还原](SKILL.md)** · 默认 | 需要保留原设计的比例、配色和风格 | 正面、轮廓、配件与细节位置。参见 [Cove 家具案例](examples/cove/README.md) |
+| **[写实近景](presets/realistic-closeup.md)** | 玩家能靠近观察，或需要复现真实陈列 | 结构、材质边界、使用痕迹与近景反光。参见 [储物间案例](examples/storeroom/README.md) |
 
-| 原画 · 文字生成 | Unreal Engine 5.5.4 · 实拍 |
-| :---: | :---: |
-| [<img alt="三件家具设计稿" src="examples/cove/concept.png" width="420">](examples/cove/concept.png) | [<img alt="三件家具在独立 UE 场景中的实拍" src="examples/cove/ue-cove.png" width="420">](examples/cove/ue-cove.png) |
-
-[![在同一组家具上斜切展示基础色、粗糙度、环境遮蔽与法线](examples/cove/material-split.jpg)](examples/cove/material-channels.jpg)
-
-[四通道全图](examples/cove/material-channels.jpg) · [三角网格](examples/cove/wireframe.jpg) · [拉手布线与法线对照](examples/cove/README.md)
+单纯要求提高还原度时沿用参考画风。两种预设都先试做一件，结构与导入结果通过复核后再扩展到整批。
 
 ## 先看使用条件
 
@@ -59,7 +54,7 @@ A Markdown skill for building and reviewing game props from artwork or high-poly
 
 ## 快速开始
 
-1. 解压 Release 中的 `ai-prop-pipeline-v1.1.0.zip`，保留 `ai-prop-pipeline` 文件夹及其中的 `presets` 子目录。
+1. 解压 Release 中的 `ai-prop-pipeline-v1.2.0.zip`，保留 `ai-prop-pipeline` 文件夹及其中的 `presets` 子目录。
 2. 支持本地 Skill 的客户端可将该文件夹放入自己的技能目录。其他 AI 可直接读取 [SKILL.md](SKILL.md)、[制作指南](PRODUCTION.md) 和 [验收指南](REVIEW.md)，做写实任务时同时读取 [写实近景](presets/realistic-closeup.md)。
 3. 提供你有权使用的参考图或模型，说明用途、目标平台、尺寸和输出要求。先让 AI 检查环境，试做一件，再决定是否批量处理。
 
@@ -67,18 +62,7 @@ A Markdown skill for building and reviewing game props from artwork or high-poly
 
 > 使用 ai-prop-pipeline，先检查本机软件、版本和权限。用我提供的原画试做一件道具，正面朝本地 +X，保留轮廓、把手净空和接触点。给出两档三角面预算，比较游戏视距下的差异。先在独立目录验证，不上传素材，不覆盖现有资产。能使用引擎时给我原画和实拍对照，缺少工具时说明哪些步骤还没验证。
 
-> 使用 ai-prop-pipeline 的写实近景预设。先确定最近观察距离、实物尺寸和机位，选一组道具试做。近看需要真实开孔，细纹优先走法线，植被用弯曲叶片和双面遮罩。给我 UE 实拍、四通道和同机位法线开关图。把面数、材质槽与贴图开销分开写。只在本机处理。
-
-## 一件道具怎样走完流程
-
-| 阶段 | 实际产出 |
-| --- | --- |
-| 盘点与量测 | 输入清单、款式对应关系、可见结构与推定部位 |
-| 建模与优化 | 量测建模、高模简化或生成底模，比较候选面数和轮廓 |
-| UV 与材质 | 检查接缝与投射，按需把浅纹理合入切线法线 |
-| 导出与复验 | 重开 FBX，复测尺寸、正面、原点、材质和碰撞 |
-| 引擎落地 | 在副本试导，检查同款替换、新款另存、原摆位和回退点 |
-| 验收与迭代 | 等比例对照、局部问题记录、同机位复拍与版本复查 |
+> 使用 ai-prop-pipeline 的写实近景预设。先确定最近观察距离、实物尺寸和机位，选一组道具试做。近看需要真实开孔，细纹优先走法线，植被用弯曲叶片和双面遮罩。给我 UE 实拍、灰模与剪影、五层材质、同机位金属度和法线开关图。把面数、材质槽与贴图开销分开写。只在本机处理。
 
 ## 换一台电脑或换一个 AI
 
