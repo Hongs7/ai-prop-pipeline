@@ -4,9 +4,14 @@
 
 **[下载 v1.2.0 技能包](https://github.com/Hongs7/ai-prop-pipeline/releases/download/v1.2.0/ai-prop-pipeline-v1.2.0.zip)**　·　[使用入口](SKILL.md)　·　[写实近景](presets/realistic-closeup.md)　·　[近景实操单](presets/closeup-tests.md)　·　[更新说明](https://github.com/Hongs7/ai-prop-pipeline/releases/tag/v1.2.0)
 
-[![地下储物间的黄昏，低角度的暖光照亮旧漆罐与蕨叶](examples/storeroom/dusk.jpg)](examples/storeroom/dusk.jpg)
+[![地下储物间的黄昏，斜射的暖光照亮漆罐和蕨叶，4K 渲染](examples/storeroom/dusk-4k.jpg)](https://raw.githubusercontent.com/Hongs7/ai-prop-pipeline/main/examples/storeroom/dusk-4k.png)
 
-**地下储物间 · 黄昏**　Blender Cycles　/　[查看案例与 UE 实拍](examples/storeroom/README.md)
+**地下储物间 · 黄昏**　Blender Cycles　/　[4K 原图](https://raw.githubusercontent.com/Hongs7/ai-prop-pipeline/main/examples/storeroom/dusk-4k.png)　·　[完整案例与 UE 实拍](examples/storeroom/README.md)
+
+| 三角面分布 · LOD0 | 白模 · 细节光照 |
+| --- | --- |
+| [![按六类着色的三角网格与面数统计](examples/storeroom/triangle-budget-4k.jpg)](https://raw.githubusercontent.com/Hongs7/ai-prop-pipeline/main/examples/storeroom/triangle-budget-4k.png) | [![保持叶片与刷毛遮罩，显示法线受光的白模](examples/storeroom/detail-lighting-4k.jpg)](https://raw.githubusercontent.com/Hongs7/ai-prop-pipeline/main/examples/storeroom/detail-lighting-4k.png) |
+| 55 种网格，69 次摆放，共 147,076 个三角面 | 统一白色材质，保留切线法线与遮罩 |
 
 这是一套可移植的 Markdown Skill。安装包包含六份文档，不附带工程、素材或运行脚本。技能本身无需 API 密钥。AI 根据本机可用的软件和权限执行各阶段，也可以只用它规划流程与检查结果。
 

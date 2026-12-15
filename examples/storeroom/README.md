@@ -2,11 +2,50 @@
 
 [返回首页](../../README.md)　·　[写实近景预设](../../presets/realistic-closeup.md)　·　[按步骤复验](../../presets/closeup-tests.md)
 
-[![黄昏时的地下储物间，斜光照到漆桶、蕨叶和货架深处的纸箱](dusk.jpg)](dusk.jpg)
+[![地下储物间，黄昏斜光中的货架和吉他](dusk-4k.jpg)](https://raw.githubusercontent.com/Hongs7/ai-prop-pipeline/main/examples/storeroom/dusk-4k.png)
 
-**首版黄昏定稿　/　Blender Cycles**
+**首版黄昏 · 4K 重渲**　/　Blender Cycles
 
-低角度暖光先照到漆桶和叶片，右侧冷光留出货架的纵深。定稿保留首版画面。后续调整的钢梁锈迹、木箱纹理和档案盒朝向，见下方的引擎中性光实拍。
+沿用[首版原图](dusk.jpg)的模型、贴图、18 盏灯和相机。将 1,264 × 711 的预览重渲到 3,840 × 2,160，每像素采样上限从 21 提高到 336。点击上图可查看无损 PNG，建议在原尺寸下看漆罐提梁、叶缘和档案盒纸纹。
+
+下面的网格图、白模与 UE 实拍使用后续修订版。主相机和场景总面数保持一致，部分钢架、木板的细节有更新，顶层一只档案盒转了 180°。
+
+## 三角面分布
+
+[![实物三角面布线与六类道具开销](triangle-budget-4k.jpg)](https://raw.githubusercontent.com/Hongs7/ai-prop-pipeline/main/examples/storeroom/triangle-budget-4k.png)
+
+面数从导出的三角网格回读，按每次摆放累加。线框图用颜色标注下表的六类物件，底部色条长度表示面数占比。叶片和刷毛的线框保留透明区域里的面片边界。统计包括室内围护、遮挡部分及镜头外的几何，未计入图例、灯光和两种备用网格。
+
+| 类别 | 网格种数 | 摆放次数 | LOD0 三角面 | 占比 |
+| --- | ---: | ---: | ---: | ---: |
+| 涂料和工具 | 19 | 24 | 46,556 | 31.7% |
+| 收纳和纸品 | 16 | 24 | 31,332 | 21.3% |
+| 空间、家具和管线 | 8 | 8 | 23,296 | 15.8% |
+| 布料和皮具 | 5 | 5 | 21,918 | 14.9% |
+| 乐器和球类 | 3 | 3 | 16,112 | 11.0% |
+| 花盆和植物 | 4 | 5 | 7,862 | 5.3% |
+| **合计** | **55** | **69** | **147,076** | **100%** |
+
+## 白模与细节光照
+
+[![中性材质受光，保留法线和遮罩，4K 渲染](detail-lighting-4k.jpg)](https://raw.githubusercontent.com/Hongs7/ai-prop-pipeline/main/examples/storeroom/detail-lighting-4k.png)
+
+把所有表面换成相同的白色非金属材质，粗糙度固定为 0.49。用侧光检查漆滴、卷边、纸板压纹和缝线。保留法线强度、蕨叶透光和透明遮罩，去掉颜色、金属度及印刷的干扰。
+
+**[关闭法线的同机位白模](clay-geometry-4k.jpg)**　·　[开启法线的 4K 白模](https://raw.githubusercontent.com/Hongs7/ai-prop-pipeline/main/examples/storeroom/detail-lighting-4k.png)　·　[4K 面数图](https://raw.githubusercontent.com/Hongs7/ai-prop-pipeline/main/examples/storeroom/triangle-budget-4k.png)
+
+<details>
+<summary>看四处局部受光 · 白模近景</summary>
+
+近景另加窄侧光，观察凹凸在不同角度的变化。
+
+| 漆罐 · 干漆与提梁 | 蕨叶 · 叶轴和叶缘 |
+| --- | --- |
+| [![漆罐细节](clay-tins.jpg)](clay-tins.jpg) | [![叶缘细节](clay-fern.jpg)](clay-fern.jpg) |
+| **皮包 · 滚边和搭扣** | **帽子 · 织纹与接缝** |
+| [![皮包细节](clay-satchel.jpg)](clay-satchel.jpg) | [![帽子细节](clay-cap.jpg)](clay-cap.jpg) |
+
+</details>
 
 ## 01　把轮廓做进模型
 
